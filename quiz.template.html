@@ -2496,7 +2496,7 @@ var qrcode = function() {
 }));
 
 /*BANK_START*/
-const CATS=[['inf','💻','Informatique'],['cg','🌍','Culture générale'],['sci','🔬','Sciences'],['spo','⚽','Sport'],['his','🏛️','Histoire & Géo'],['eco','💹','Économie & Diplomatie'],['geo','🧭','Géopolitique & Modèles'],['arc','🏺','Archéologie'],['cin','🎬','Cinéma & Séries'],['mus','🎵','Musique'],['jv','🎮','Jeux vidéo'],['cui','🍽️','Cuisine'],['ani','🐾','Animaux'],['man','🍥','Mangas & Animés'],['lan','📖','Langue française'],['mth','⚡','Mythologie']];
+const CATS=[['inf','💻','Informatique'],['cg','🌍','Culture générale'],['sci','🔬','Sciences'],['spo','⚽','Sport'],['his','🏛️','Histoire & Géo'],['eco','💹','Économie & Diplomatie'],['geo','🧭','Géopolitique & Modèles'],['arc','🏺','Archéologie'],['cin','🎬','Cinéma & Séries'],['mus','🎵','Musique'],['jv','🎮','Jeux vidéo'],['cui','🍽️','Cuisine'],['ani','🐾','Animaux'],['man','🍥','Mangas & Animés'],['lan','📖','Langue française'],['mth','⚡','Mythologie'],['ret','🔄','Rétrospective']];
 /* [catégorie, question, bonne réponse, 3 mauvaises réponses] */
 const QB_RAW=[
 ['inf','Que signifie HTML ?','HyperText Markup Language','HighText Machine Language','Hyper Tool Multi Language','Home Tool Markup Language'],
@@ -3484,6 +3484,58 @@ QB_RAW.push(
 ["arc","Quel monument romain est un grand amphithéâtre ?","Le Colisée","Le Panthéon","Le Forum","Le Circus Maximus"],
 ["arc","Quel site d'Angleterre est célèbre pour ses cercles de pierres ?","Stonehenge","Westminster","Canterbury","Hampton Court"]
 );
+/* ===== ajout : rétrospective (équipe / agile) ===== */
+QB_RAW.push(
+["ret", "Que fait-on pendant une rétrospective de Sprint ?", "On analyse comment l'équipe a travaillé pour s'améliorer", "On présente le produit aux clients", "On estime les futurs tickets", "On planifie les congés"],
+["ret", "Quelle est la durée maximale d'un Sprint selon le Scrum Guide ?", "Un mois", "Deux jours", "Six semaines", "Trois mois"],
+["ret", "Quelle est la durée maximale d'une Daily Scrum ?", "15 minutes", "5 minutes", "30 minutes", "1 heure"],
+["ret", "Qui est responsable d'ordonner le Product Backlog ?", "Le Product Owner", "Le Scrum Master", "Le client final", "Le Tech Lead"],
+["ret", "Dans une rétro « Start / Stop / Continue », que met-on dans « Stop » ?", "Ce qu'on veut arrêter de faire", "Ce qu'on veut commencer", "Les tâches terminées", "Les bugs restants"],
+["ret", "Que signifient les quatre L d'une rétro « 4L » ?", "Liked, Learned, Lacked, Longed for", "Launch, Link, Load, Log", "Leader, Listen, Lead, Learn", "Low, Late, Lost, Leave"],
+["ret", "Dans une rétro « Mad Sad Glad », que représente « Glad » ?", "Ce qui nous a rendus contents", "Ce qui nous a énervés", "Ce qui nous a attristés", "Ce qui nous a surpris"],
+["ret", "Dans la rétro « Voilier » (Sailboat), que représente l'ancre ?", "Ce qui nous freine", "Ce qui nous pousse", "Les risques à venir", "L'objectif à atteindre"],
+["ret", "Combien de zones compte la rétro « Étoile de mer » (Starfish) ?", "5", "3", "4", "6"],
+["ret", "Que dit la « directive première » de Norm Kerth pour les rétros ?", "Chacun a fait de son mieux avec ce qu'il savait à ce moment-là", "Il faut identifier un coupable", "Seul le manager décide des actions", "Les erreurs doivent être sanctionnées"],
+["ret", "En quelle année a été publié le Manifeste Agile ?", "2001", "1991", "2010", "1985"],
+["ret", "Combien de valeurs compte le Manifeste Agile ?", "4", "12", "7", "3"],
+["ret", "Combien de principes compte le Manifeste Agile ?", "12", "4", "10", "8"],
+["ret", "Dans Kanban, que signifie « WIP » ?", "Work In Progress", "Work In Production", "Weekly Issue Plan", "Well Implemented Process"],
+["ret", "Que mesure la vélocité d'une équipe Scrum ?", "Le travail terminé par Sprint", "Le nombre d'heures travaillées", "Le nombre de réunions", "Le nombre de bugs créés"],
+["ret", "Que signifie « DoD » en agilité ?", "Definition of Done", "Day of Delivery", "Date of Deployment", "Document of Design"],
+["ret", "Que signifie « MVP » dans la conception de produit ?", "Minimum Viable Product", "Most Valuable Process", "Maximum Value Project", "Main Version Pack"],
+["ret", "Comment s'écrit classiquement une User Story ?", "En tant que… je veux… afin de…", "Il était une fois…", "Qui, quoi, où, quand ?", "Si… alors… sinon…"],
+["ret", "Quels mots-clés structurent un scénario Cucumber (Gherkin) ?", "Given / When / Then", "If / Else / End", "Before / During / After", "Start / Run / Stop"],
+["ret", "Quelle cérémonie Scrum sert à choisir le travail du prochain Sprint ?", "Le Sprint Planning", "La Daily Scrum", "La Sprint Review", "La rétrospective"],
+["ret", "Qui anime en général la rétrospective dans une équipe Scrum ?", "Le Scrum Master", "Le directeur général", "Le client", "Le testeur"],
+["ret", "Qu'est-ce que le « Planning Poker » ?", "Une technique d'estimation en équipe avec des cartes", "Un jeu pour la pause café", "Un vote pour choisir le restaurant", "Un tirage au sort du Scrum Master"],
+["ret", "Quelle suite de nombres est classique au Planning Poker ?", "Fibonacci (1, 2, 3, 5, 8, 13…)", "Les nombres pairs", "Les nombres premiers", "Les puissances de 10"],
+["ret", "Comment appelle-t-on le fait d'améliorer du code sans changer son comportement ?", "Refactoring", "Debugging", "Hotfix", "Rollback"],
+["ret", "Que signifie « CI/CD » ?", "Continuous Integration / Continuous Delivery", "Code Inspection / Code Debug", "Central Install / Central Deploy", "Continuous Ideas / Continuous Design"],
+["ret", "Quel fichier configure un pipeline GitLab CI ?", ".gitlab-ci.yml", "Jenkinsfile", "pipeline.json", "Dockerfile"],
+["ret", "Dans Kubernetes, quel est le plus petit objet déployable ?", "Le Pod", "Le Node", "Le Cluster", "Le Namespace"],
+["ret", "Quel outil est le « gestionnaire de paquets » de Kubernetes ?", "Helm", "Maven", "npm", "Gradle"],
+["ret", "Que mesure la métrique DORA « MTTR » ?", "Le temps moyen de rétablissement après un incident", "Le nombre de déploiements par jour", "Le taux de tickets fermés", "Le temps de réponse d'une API"],
+["ret", "Qu'est-ce qu'un post-mortem « blameless » ?", "Une analyse d'incident sans chercher de coupable", "Une analyse réservée au manager", "Un rapport sans date", "Une réunion sans compte rendu"],
+["ret", "Pourquoi la Daily se fait-elle traditionnellement debout ?", "Pour qu'elle reste courte", "Pour faire du sport", "Parce qu'il manque des chaises", "C'est une obligation légale"],
+["ret", "Que désigne la « dette technique » ?", "Le coût futur causé par des raccourcis pris dans le code", "La somme due à un prestataire", "Le budget de formation", "Le nombre de bugs corrigés"],
+["ret", "Qui a inventé l'expression « dette technique » ?", "Ward Cunningham", "Linus Torvalds", "Kent Beck", "Bill Gates"],
+["ret", "Quelle pratique rend une rétro vraiment efficace ?", "Décider des actions concrètes avec un responsable", "Garder les problèmes secrets", "Laisser parler uniquement le plus bavard", "Ne jamais faire de suivi"],
+["ret", "Quelle est la durée maximale d'une rétrospective pour un Sprint d'un mois ?", "3 heures", "15 minutes", "1 journée", "8 heures"],
+["ret", "Que veut dire « Kaizen » ?", "Amélioration continue", "Réunion quotidienne", "Zéro défaut", "Qualité totale"],
+["ret", "Quelle méthode de gestion visuelle est née chez Toyota ?", "Kanban", "Scrum", "SAFe", "XP"],
+["ret", "Que signifie « time-boxing » ?", "Fixer une durée limite à une activité", "Mesurer le temps passé par personne", "Planifier sur un an", "Enregistrer les réunions"],
+["ret", "À quoi sert la technique des « 5 Pourquoi » ?", "Trouver la cause racine d'un problème", "Choisir une fonctionnalité", "Estimer un ticket", "Préparer une démo"],
+["ret", "Quel diagramme est aussi appelé « arête de poisson » ?", "Le diagramme d'Ishikawa", "Le diagramme de Gantt", "Le diagramme de Pareto", "Le diagramme PERT"],
+["ret", "Que désigne le « bus factor » d'une équipe ?", "Le nombre de départs qui bloqueraient le projet", "Le temps de trajet des collègues", "Le budget transport", "Le nombre de réunions par semaine"],
+["ret", "Que signifie « DRY » en développement ?", "Don't Repeat Yourself", "Do Refactor Yearly", "Debug Right Yesterday", "Deploy Rarely, Yes"],
+["ret", "Que veut dire « LGTM » dans une code review ?", "Looks Good To Me", "Let's Go To Meeting", "Last Good Test Merged", "Lines Greatly Tested Manually"],
+["ret", "En quoi consiste le « rubber duck debugging » ?", "Expliquer son code à un canard en plastique pour trouver le bug", "Tester son code sous l'eau", "Débugger avec un collègue pressé", "Jouer avec un canard pendant la rétro"],
+["ret", "Qu'est-ce qu'un « hotfix » ?", "Un correctif urgent en production", "Une nouvelle fonctionnalité", "Une réunion de crise", "Un outil de monitoring"],
+["ret", "Quelle taille maximale recommande le Scrum Guide pour une équipe Scrum ?", "10 personnes ou moins", "25 personnes", "3 personnes exactement", "50 personnes"],
+["ret", "Qui peut annuler un Sprint selon le Scrum Guide ?", "Le Product Owner", "Le Scrum Master", "Les Developers", "Le directeur"],
+["ret", "Que signifie « Sprint Review » ?", "Présenter l'incrément et recueillir des retours", "Évaluer chaque développeur", "Planifier le Sprint suivant", "Corriger les bugs"],
+["ret", "Qu'est-ce qu'un « Product Backlog » ?", "La liste ordonnée de tout ce que le produit doit contenir", "Le journal des bugs fermés", "La liste des réunions", "Le planning des congés"]
+);
 const QB=QB_RAW.map((r,i)=>({id:i,cat:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]]}));
 /*BANK_END*/
 
@@ -3491,8 +3543,7 @@ const QB=QB_RAW.map((r,i)=>({id:i,cat:r[0],q:r[1],o:[r[2],r[3],r[4],r[5]]}));
 /*ENGINE_START*/
 const QZ_LET='ABCD';
 function qzShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function qzPerm(){return qzShuffle([0,1,2,3]).join('');}
-/* cat : 'mix' ou id de catégorie ; n : nb de questions ; T : secondes */
+function qzPerm(t){const o=qzShuffle([1,2,3]);o.splice(t==null?Math.floor(Math.random()*4):t,0,0);return o.join('');}
 /* cats : tableau d'ids de catégories (ou 'mix' = toutes) ; seen : Set d'ids déjà joués (on les évite) */
 function qzPick(bank,cats,n,seen){
   seen=seen||new Set();
@@ -3506,7 +3557,18 @@ function qzPick(bank,cats,n,seen){
     const g=groups[keys[k%keys.length]];k++;
     if(g.length)out.push(g.shift());
   }
-  return qzShuffle(out).map(q=>({i:q.id,p:qzPerm()}));
+  /* mélange + jamais deux questions de la même catégorie d'affilée (si possible) */
+  let m=qzShuffle(out);
+  for(let i=1;i<m.length;i++){
+    if(m[i].cat===m[i-1].cat){
+      let j=i+1;while(j<m.length&&m[j].cat===m[i-1].cat)j++;
+      if(j<m.length){const t=m[i];m[i]=m[j];m[j]=t;}
+    }
+  }
+  /* la bonne réponse tombe à parts égales en A/B/C/D, dans un ordre aléatoire */
+  let pos=[];while(pos.length<m.length)pos=pos.concat(qzShuffle([0,1,2,3]));
+  pos=pos.slice(0,m.length);
+  return m.map((q,i)=>({i:q.id,p:qzPerm(pos[i])}));
 }
 function qzNew(players,bank,cat,n,T,seen){
   const qs=qzPick(bank,cat,n,seen);
