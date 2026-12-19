@@ -73,6 +73,19 @@ input:focus{border-color:var(--bl)}
 .tot{font:900 64px/1 'Nunito';color:var(--bl);text-align:center}
 .lbr{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:2px solid #f0f2fb;font-weight:800}
 .lbr:last-child{border:0}.lbr.me{background:#fff7d1;border-radius:12px}.lbr .r{width:34px;font-weight:900;text-align:center}.lbr .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .s{font-weight:900;color:var(--bl)}
+.word{font:900 clamp(54px,17vw,92px)/1 'Nunito';text-align:center;background:#fff;border-radius:24px;padding:20px 28px;box-shadow:0 6px 0 rgba(0,0,0,.16);min-width:260px}
+.oddg{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:min(94vw,420px)}
+.oddg button{appearance:none;border:0;border-radius:12px;background:rgba(255,255,255,.9);aspect-ratio:1;font-size:var(--f);line-height:1;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.16);cursor:pointer}
+.oddg button.good{background:var(--gn)}.oddg button.bad{background:var(--rd)}
+.cnt{position:relative;width:min(92vw,400px);height:min(52vh,300px);background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.cnt i{position:absolute;font-style:normal;font-size:34px;transform:translate(-50%,-50%)}
+.moles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(88vw,360px)}
+.moles button{appearance:none;border:0;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 50% 70%,#5b3a24 0 55%,#3d2616 56%);box-shadow:0 6px 0 rgba(0,0,0,.25);font-size:clamp(38px,12vw,58px);line-height:1;padding:0;cursor:pointer}
+.moles button span{display:block;animation:up .15s ease-out}
+@keyframes up{from{transform:translateY(30px) scale(.6);opacity:0}}
+.pairs{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;width:min(92vw,400px)}
+.pairs button{appearance:none;border:0;border-radius:14px;aspect-ratio:3/4;background:var(--bl);color:#fff;font-size:clamp(28px,9vw,44px);box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;padding:0;font-weight:900;border:3px solid #fff}
+.pairs button.up{background:#fff}.pairs button.done{background:#d9ffe9;border-color:var(--gn)}
 .small{font-size:13px;opacity:.75;font-weight:700;text-align:center}
 </style></head><body>
 <a id="bk" class="back" href="index.html">⬅ Retour aux jeux</a>
@@ -225,15 +238,105 @@ function gSpatial(mode){
     next();
   };
 }
+
+const INK=[['ROUGE','#e5384f'],['BLEU','#2f6bff'],['VERT','#17a86a'],['JAUNE','#e0a800']];
+function gStroop(box,api){
+  let streak=0;
+  function next(){
+    const w=R(0,3);let c=Math.random()<.75?pick([0,1,2,3].filter(x=>x!==w)):w;
+    window.__br.ans=c;
+    box.innerHTML='<div class="hint">Touche la <u>couleur de l’encre</u> !</div><div class="word" style="color:'+INK[c][1]+'">'+INK[w][0]+'</div><div class="ans">'+INK.map((k,i)=>'<button data-i="'+i+'">'+k[0]+'</button>').join('')+'</div>';
+    box.querySelectorAll('.ans button').forEach(b=>b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(!api.alive()||box.dataset.l==='1')return;box.dataset.l='1';
+      if(+b.dataset.i===c){b.classList.add('good');streak++;api.add(10+Math.min(streak,5)*2);api.ok();}
+      else{b.classList.add('bad');streak=0;api.sub(5);api.ko();}
+      api.later(()=>{box.dataset.l='0';next();},220);
+    }));
+  }
+  next();
+}
+function gOdd(box,api){
+  const P=[['😀','😄'],['🐶','🐱'],['🍎','🍅'],['🌕','🌝'],['😠','😡'],['🐵','🙈'],['🔵','🟣'],['⭐','🌟'],['🍋','🍌'],['🐸','🐢'],['🦊','🐯'],['🍩','🧁']];
+  let streak=0;
+  function next(){
+    const n=Math.min(6,3+Math.floor(streak/3)),pr=pick(P),sw=Math.random()<.5,[a,b]=sw?[pr[1],pr[0]]:pr,odd=R(0,n*n-1);
+    window.__br.ans=odd;
+    box.innerHTML='<div class="hint">Trouve l’intrus !</div><div class="oddg" style="--n:'+n+';--f:'+Math.round(Math.min(92,360/n)*.62)+'px">'+Array.from({length:n*n},(_,i)=>'<button data-i="'+i+'">'+(i===odd?b:a)+'</button>').join('')+'</div>';
+    box.querySelectorAll('button').forEach(bt=>bt.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(!api.alive()||box.dataset.l==='1')return;box.dataset.l='1';
+      if(+bt.dataset.i===odd){bt.classList.add('good');streak++;api.add(10+Math.min(streak,5)*2);api.ok();}
+      else{bt.classList.add('bad');streak=0;api.sub(5);api.ko();}
+      api.later(()=>{box.dataset.l='0';next();},230);
+    }));
+  }
+  next();
+}
+function gCount(box,api){
+  let streak=0;
+  function next(){
+    const lv=Math.min(5,Math.floor(streak/3)),N=R(3+lv,6+lv*2),T=pick(['🐸','🍎','⭐','🐱','🚗']),D=pick(['🐢','🍌','🌙','🐶','🚲']);
+    const cells=shuf(Array.from({length:30},(_,i)=>i)).slice(0,Math.min(28,N+R(6,10)));
+    const items=cells.map((c,i)=>{const x=((c%6)+.5)/6*100+R(-4,4),y=(Math.floor(c/6)+.5)/5*100+R(-5,5);return'<i style="left:'+x+'%;top:'+y+'%">'+(i<N?T:D)+'</i>';});
+    const S=new Set([N]);[1,-1,2,-2,3].forEach(d=>{if(S.size<4&&N+d>0&&Math.random()<.8)S.add(N+d);});let z=1;while(S.size<4)S.add(N+(z++)+2);
+    const ch=shuf([...S]);window.__br.ans=ch.indexOf(N);
+    box.innerHTML='<div class="hint">Combien de '+T+' ?</div><div class="cnt">'+shuf(items).join('')+'</div><div class="ans">'+ch.map(v=>'<button data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+    box.querySelectorAll('.ans button').forEach(b=>b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(!api.alive()||box.dataset.l==='1')return;box.dataset.l='1';
+      if(+b.dataset.v===N){b.classList.add('good');streak++;api.add(12+Math.min(streak,5)*2);api.ok();}
+      else{b.classList.add('bad');streak=0;api.sub(5);api.ko();}
+      api.later(()=>{box.dataset.l='0';next();},260);
+    }));
+  }
+  next();
+}
+function gMole(box,api){
+  box.innerHTML='<div class="hint">Tape les 🐹 — évite les 💣 !</div><div class="moles">'+Array.from({length:9},(_,i)=>'<button data-i="'+i+'"></button>').join('')+'</div>';
+  const H=[...box.querySelectorAll('.moles button')],A={};let combo=0,raw=0;
+  function hide(i){if(A[i]){clearTimeout(A[i].t);delete A[i];}H[i].innerHTML='';}
+  function spawn(){
+    if(!api.alive())return;
+    const free=H.map((_,i)=>i).filter(i=>!A[i]);
+    if(free.length){const i=pick(free),bomb=Math.random()<.2;H[i].innerHTML='<span>'+(bomb?'💣':'🐹')+'</span>';A[i]={b:bomb,t:setTimeout(()=>{if(A[i]){if(!A[i].b)combo=0;hide(i);}},Math.max(520,900-raw))};}
+    api.later(spawn,Math.max(380,780-raw*.9));
+  }
+  H.forEach((h,i)=>h.addEventListener('pointerdown',e=>{
+    e.preventDefault();if(!api.alive()||!A[i])return;const b=A[i].b;hide(i);
+    if(b){combo=0;api.sub(15);api.ko();raw=Math.max(0,raw-15);}
+    else{combo++;const g=10+Math.min(combo,5)*2;api.add(g);raw+=g;beep(500+Math.min(combo,8)*60,.07);}
+  }));
+  window.__br.ans=-1;api.later(spawn,400);
+}
+function gPairs(box,api){
+  const E=['🐶','🐱','🦊','🐸','🐵','🐼','🦁','🐙','🍕','🍩','🚀','⚽','🎸','🌈'];
+  let lvl=0,open=[],lock=false,left=0;
+  function board(){
+    const np=lvl<1?6:8,cols=4,em=shuf(E).slice(0,np),deck=shuf([...em,...em]);left=np;open=[];lock=false;
+    box.innerHTML='<div class="hint">Trouve les paires !</div><div class="pairs" style="--c:'+cols+'">'+deck.map((e,i)=>'<button data-e="'+e+'">?</button>').join('')+'</div>';
+    box.querySelectorAll('.pairs button').forEach(b=>b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(lock||!api.alive()||b.classList.contains('up')||b.classList.contains('done'))return;
+      b.classList.add('up');b.textContent=b.dataset.e;beep(420,.05);open.push(b);
+      if(open.length===2){lock=true;const[x,y]=open;open=[];
+        if(x.dataset.e===y.dataset.e){api.later(()=>{x.className='done';y.className='done';api.add(10);api.ok();left--;lock=false;if(!left){api.add(20);lvl++;api.later(board,500);}},250);}
+        else{api.ko();api.later(()=>{[x,y].forEach(k=>{k.classList.remove('up');k.textContent='?';});lock=false;},650);}
+      }
+    }));
+  }
+  window.__br.ans=-1;board();
+}
 const GAMES=[
   {id:'cases',cat:'mem',name:'Cases en mémoire',desc:'Des cases s’allument : mémorise-les puis retouche-les. Plus tu réussis, plus il y en a !',par:40,fn:gCases},
   {id:'simon',cat:'mem',name:'Suite de couleurs',desc:'Répète la suite de couleurs qui s’allument. Elle s’allonge à chaque réussite.',par:34,fn:gSimon},
   {id:'calc',cat:'mat',name:'Calcul éclair',desc:'Trouve le bon résultat le plus vite possible. Chaque erreur coûte des points !',par:280,fn:gCalc},
   {id:'cmp',cat:'mat',name:'Le plus grand',desc:'Deux calculs : touche le plus grand… ou « Égaux » s’ils sont pareils.',par:280,fn:gCmp},
   {id:'rot',cat:'spa',name:'Rotation',desc:'Retrouve la même figure parmi 4, mais tournée. Attention aux reflets pièges !',par:170,fn:gSpatial('rot')},
+  {id:'stroop',cat:'att',name:'Couleur piège',desc:'Un mot s’affiche dans une couleur… touche la couleur de l’encre, pas ce que dit le mot !',par:300,fn:gStroop},
+  {id:'odd',cat:'att',name:'Trouve l’intrus',desc:'Un seul emoji est différent des autres. Trouve-le vite : la grille grandit !',par:250,fn:gOdd},
+  {id:'count',cat:'att',name:'Compte les bestioles',desc:'Compte combien d’emojis d’un type sont cachés parmi les autres.',par:260,fn:gCount},
+  {id:'mole',cat:'att',name:'Chasse aux taupes',desc:'Tape les 🐹 qui sortent, mais ne touche surtout pas les 💣 !',par:260,fn:gMole},
+  {id:'pairs',cat:'mem',name:'Paires d’emojis',desc:'Retourne les cartes et retrouve toutes les paires. Plus tu es rapide, plus il y a de plateaux !',par:100,fn:gPairs},
   {id:'mir',cat:'spa',name:'Miroir',desc:'Retrouve le reflet exact de la figure dans un miroir.',par:170,fn:gSpatial('mir')}
 ];
-const CATS={mem:{n:'Mémoire',e:'🧠',c:'#ff7ab6'},mat:{n:'Calcul',e:'➗',c:'#ffb02e'},spa:{n:'Spatial',e:'🧩',c:'#3ddc97'}};
+const CATS={mem:{n:'Mémoire',e:'🧠',c:'#ff7ab6'},mat:{n:'Calcul',e:'➗',c:'#ffb02e'},att:{n:'Attention',e:'👀',c:'#4aa8ff'},spa:{n:'Spatial',e:'🧩',c:'#3ddc97'}};
 const TITLES=[[250,'Noix de cajou','🥜'],[450,'Petit cerveau','🐣'],[650,'Cerveau normal','🙂'],[850,'Gros cerveau','🤓'],[1050,'Énorme cerveau','🧠'],[9999,'Cerveau cosmique','🌌']];
 const titleOf=t=>TITLES.find(x=>t<x[0]);
 const toPts=(g,raw)=>Math.min(300,Math.round(300*raw/(g.par*1.5)));
@@ -246,7 +349,7 @@ function go(html){RUN++;clearInterval(IV);IV=null;app.innerHTML=html;app.scrollT
 
 function home(){
   const best=Math.max(0,...LS.get('brain.lb',[]).map(e=>e.s));
-  go('<div class="wrap"><h1>Qui a le plus<br>gros cerveau ?</h1><p class="sub">4 mini-jeux de 60 secondes : mémoire, calcul et spatial.</p>'+
+  go('<div class="wrap"><h1>Qui a le plus<br>gros cerveau ?</h1><p class="sub">4 mini-jeux de 60 secondes : mémoire, attention, spatial… et un peu de calcul.</p>'+
     '<div class="brainw">'+brain(.7,1)+'</div>'+
     '<div class="card"><input id="nm" maxlength="14" placeholder="Ton pseudo" value="'+esc(NAME)+'" autocomplete="off"><div style="height:12px"></div><button class="btn gn" id="go">▶ Jouer</button></div>'+
     '<div class="row"><button class="btn gh" id="lb">🏆 Classement</button></div>'+
@@ -255,11 +358,13 @@ function home(){
   $('#lb').onclick=()=>lbView();
 }
 function pickGames(){
-  const first=['mem','mat','spa'].map(c=>pick(GAMES.filter(g=>g.cat===c)));
-  const rest=GAMES.filter(g=>!first.includes(g));
-  return shuf([...first,pick(rest)]);
+  /* mémoire + attention + spatial garantis ; le 4e est tiré au hasard, le calcul est rare (1 chance sur 4) */
+  const first=['mem','att','spa'].map(c=>pick(GAMES.filter(g=>g.cat===c)));
+  const rest=GAMES.filter(g=>!first.includes(g)),nm=rest.filter(g=>g.cat!=='mat'),ma=rest.filter(g=>g.cat==='mat');
+  const last=Math.random()<.25?pick(ma):pick(nm);
+  return shuf([...first,last]);
 }
-function start(){G={games:pickGames(),i:0,raw:0,res:[],phase:'intro'};intro();}
+function start(ids){G={games:ids?ids.map(i=>GAMES.find(g=>g.id===i)):pickGames(),i:0,raw:0,res:[],phase:'intro'};intro();}
 function intro(){
   const g=G.games[G.i],c=CATS[g.cat];G.phase='intro';G.raw=0;
   go('<div class="wrap"><span class="pill">Jeu '+(G.i+1)+' / '+G.games.length+'</span><div class="card" style="text-align:center"><div style="font-size:54px">'+c.e+'</div>'+
@@ -328,7 +433,7 @@ function lbView(hl){
   $('#pl').onclick=()=>{NAME=NAME||'Joueur';start();};$('#hm').onclick=home;
   const cl=$('#cl');if(cl)cl.onclick=()=>{if(cl.dataset.s){LS.set('brain.lb',[]);lbView();}else{cl.dataset.s=1;cl.textContent='Sûr ? Retouche';}};
 }
-window.__br.start=()=>{NAME=NAME||'Test';start();};window.__br.home=home;window.__br.toPts=toPts;
+window.__br.start=ids=>{NAME=NAME||'Test';start(ids);};window.__br.home=home;window.__br.toPts=toPts;
 home();
 })();
 </script></body></html>
