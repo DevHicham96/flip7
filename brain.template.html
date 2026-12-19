@@ -241,7 +241,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stage=$('#stage'),fx=$('#fx');
-const T={dur:60000,fast:false,ans:null};
+const T={dur:30000,fast:false,ans:null};
 window.__br2=T;
 
 /* ---------- données ---------- */
@@ -392,11 +392,11 @@ window.__br2.G=()=>G;
 /* ================= les 4 épreuves ================= */
 function runGame(i,done){
   const def=G.pick[i]||(G.pick[i]=POOL[CATS[i].id][0]);
-  const s=screen(def.bg,'<div class="tm"><span>60</span></div><div class="sc">0</div><div class="gb" id="gb"></div>');
+  const s=screen(def.bg,'<div class="tm"><span>30</span></div><div class="sc">0</div><div class="gb" id="gb"></div>');
   backBtn(s,()=>menu());
   let score=0,mist=0,over=false;const t0=performance.now(),box=$('#gb',s),tm=$('.tm',s),tsp=$('span',tm),sc=$('.sc',s);
   const api={box,alive:()=>!over,later,
-    add(n){score+=n;sc.textContent=score;sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');},
+    add(n){n*=2;score+=n;sc.textContent=score;sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');},
     good(){flashFx(true);sOk();},bad(){mist++;flashFx(false);sKo();}};
   T.api=api;T.ans=null;
   IV=setInterval(()=>{
