@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Qui a le plus gros cerveau ? · Atelier Gaming</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>IQ Test · Atelier Gaming</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8318f'/%3E%3Ccircle cx='24' cy='28' r='13' fill='%23ffe14a'/%3E%3Ccircle cx='40' cy='28' r='13' fill='%23ffe14a'/%3E%3Ccircle cx='32' cy='38' r='14' fill='%23ffe14a'/%3E%3Ccircle cx='27' cy='33' r='2.5' fill='%231c1d26'/%3E%3Ccircle cx='37' cy='33' r='2.5' fill='%231c1d26'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap">
 <style>
@@ -733,9 +733,9 @@ const PLAYSVG='<svg viewBox="0 0 120 120"><g stroke="#fff" stroke-width="5"><cir
 const PROFSVG='<svg viewBox="0 0 120 120"><rect x="8" y="22" width="104" height="76" rx="9" fill="#e8f1f5" stroke="#fff" stroke-width="5"/><rect x="18" y="32" width="30" height="36" rx="4" fill="#5aa7d8"/><circle cx="33" cy="46" r="7" fill="#fff"/><path d="M20 66q13-18 26 0z" fill="#fff"/><rect x="56" y="34" width="46" height="7" rx="3" fill="#6cc98a"/><rect x="56" y="48" width="38" height="6" rx="3" fill="#9db4c0"/><rect x="56" y="60" width="42" height="6" rx="3" fill="#9db4c0"/><rect x="18" y="76" width="84" height="6" rx="3" fill="#9db4c0"/></svg>';
 function menu(){
   syncName();const d=DB(),top=d.hist.slice().sort((a,b)=>b.s-a.s)[0];
-  const msg=top?'Aujourd’hui, <b>'+esc(top.n)+'</b> est en tête avec un cerveau de <b>'+top.s+' cm³</b> : <b>'+STAGES[stageOf(top.s)][0]+'</b> !':'Et maintenant, notre prochain candidat… ! Jouons à <b>Qui a le plus gros cerveau ?</b>';
+  const msg=top?'Aujourd’hui, <b>'+esc(top.n)+'</b> est en tête avec un cerveau de <b>'+top.s+' cm³</b> : <b>'+STAGES[stageOf(top.s)][0]+'</b> !':'Et maintenant, notre prochain candidat… ! Jouons à l’<b>IQ TEST</b> !';
   const s=screen('bg-night','<div class="mn"><i class="spot" style="left:-2%;--a1:-12deg;--a2:10deg"></i><i class="spot" style="left:26%;--a1:12deg;--a2:-8deg"></i><i class="spot" style="left:62%;--a1:-6deg;--a2:14deg"></i><div class="crowd"></div>'+
-    '<div class="logo"><div class="lface"><img alt="" src="'+HOSTIMG+'"></div><div class="lt"><small>Qui a le plus gros</small><b>CERVEAU ?</b></div></div>'+
+    '<div class="logo"><div class="lface"><img alt="" src="'+HOSTIMG+'"></div><div class="lt"><small>Atelier Gaming</small><b>IQ TEST</b></div></div>'+
     '<div class="tv"><div class="b3d" id="b3"></div><div class="sc2"><div class="mbtns"><button class="mb" id="mPlay">'+PLAYSVG+'JOUER</button><button class="mb" id="mProf">'+PROFSVG+'PROFIL</button></div></div></div></div>'+
     hostHTML()+'<div class="bub pop mb2"></div><div class="strip"></div><div class="mtop"><button class="ib" id="mMute">'+(MUTE?'🔇':'🔊')+'</button></div><button class="gopro" id="mFr">🏆 Scores des amis</button>');
   const mouth=$('#mouth',s);typeInto($('.bub',s),msg,null,m=>{if(mouth)mouth.setAttribute('ry',m&&Math.random()<.8?(3+Math.random()*5).toFixed(1):'2.6');});
@@ -851,7 +851,7 @@ function results(tab,ti){
   else if(tab==='top'){renderLB(tp);}
   else{tp.innerHTML='<div style="text-align:center;padding:8px 6px">'+TIPS[ti%TIPS.length]+'</div><div class="arrows"><button id="tpL">◀</button><button id="tpR">▶</button></div>';$('#tpL',s).onclick=()=>results('tips',(ti+TIPS.length-1)%TIPS.length);$('#tpR',s).onclick=()=>results('tips',ti+1);}
   $('#rM',s).onclick=menu;$('#rA',s).onclick=startGame;
-  $('#rSh',s).onclick=e=>{const txt='🧠 Mon cerveau mesure '+res.total+' cm³ ('+STAGES[st][0]+') à « Qui a le plus gros cerveau ? ». Tu fais mieux ?';
+  $('#rSh',s).onclick=e=>{const txt='🧠 Mon cerveau mesure '+res.total+' cm³ ('+STAGES[st][0]+') à l’« IQ Test ». Tu fais mieux ?';
     if(navigator.share)navigator.share({text:txt,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+location.href).then(()=>{e.target.textContent='COPIÉ !';}).catch(()=>{});};
 }
 T.POOL=POOL;T.menu=menu;T.start=startGame;T.after=after;T.runGame=runGame;T.radar=radar;T.results=results;T.finish=finishGame;

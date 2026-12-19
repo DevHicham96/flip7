@@ -68,7 +68,7 @@ var K={
  my:{n:'Mytho',s:'Le jeu du bluff',emb:cards(['🤥','♠','🫵','♥','🤥'],['#7c3aed','#1b1b1b','#c0262d','#1b1b1b','#7c3aed']),steps:['Préparation du bluff','Mélange des cartes','Entraînement au poker face','Prêt à mentir']},
  rm:{n:'Rami',s:'Le rami traditionnel',emb:cards(['♠','♥','🃏','♦','♣'],['#1b1b1b','#c8232c','#6b3fb0','#c8232c','#1b1b1b']),steps:['Mélange des deux jeux','Distribution des 14 cartes','Préparation de la pioche','Prêt à poser']},
  kt:{n:'Kart Racers',s:'Prêt à démarrer ?',emb:'<div class="ldx-kart"><span>🏎️</span></div>',stars:1,steps:['Gonflage des pneus','Plein de nitro','Placement sur la grille','Feu rouge… feu vert !']},
- br:{n:'Gros Cerveau',s:'Qui a le plus gros cerveau ?',emb:'<span class="ldx-brain">🧠</span>',ring:1,stars:1,steps:['Gonflage des neurones','Réveil du cerveau','Allumage des projecteurs','Installation de l\'animateur','À vos méninges !']},
+ br:{n:'IQ Test',s:'Quel est ton QI ?',emb:'<span class="ldx-brain">🧠</span>',ring:1,stars:1,steps:['Gonflage des neurones','Réveil du cerveau','Allumage des projecteurs','Installation de l\'animateur','À vos méninges !']},
  rd:{n:'Ronda',s:'Jeu de cartes marocaines',emb:'🍵',steps:['Préparation du thé à la menthe','Mélange du jeu espagnol','Distribution des cartes','Prêt pour la ronda']}
 };
 var KINDS=['lg','sk','qz','f7','my','rm','kt','rd','br'];

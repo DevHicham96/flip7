@@ -890,7 +890,7 @@ h2{color:#E8632B;text-shadow:0 2px 0 rgba(255,246,210,.9),0 3px 0 rgba(120,60,10
 .hub-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}.hub-c.f7 .hub-art .logo{width:min(100%,250px);height:auto;max-height:100px}.hub-c small{overflow-wrap:anywhere}
 .hub-c{display:grid;gap:8px;justify-items:center;padding:16px;border-radius:20px;cursor:pointer;font:inherit;color:#4A2B10;background:radial-gradient(ellipse at 50% 15%,#FFF7D6,#F3E0A0);border:4px solid #7A4A24;box-shadow:0 0 0 2px #3b2010,inset 0 0 0 2px #B88B45,0 8px 0 #3b2010,0 16px 24px rgba(0,0,0,.3);transition:transform .15s}
 .hub-c:hover{transform:translateY(-6px) rotate(-.6deg)}.hub-c:active{transform:translateY(2px)}
-.hub-art{min-height:130px;display:flex;align-items:center;justify-content:center;gap:0}.hub-art svg{height:100px;width:auto}
+.hub-art img.iq{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#cfe9f2;box-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 16px rgba(0,0,0,.3)}.hub-art{min-height:130px;display:flex;align-items:center;justify-content:center;gap:0}.hub-art svg{height:100px;width:auto}
 .hub-c.rd .hub-art img{width:84px;height:auto;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}.hub-c.rd .hub-art img:first-child{transform:rotate(-9deg) translateX(10px)}.hub-c.rd .hub-art img:last-child{transform:rotate(8deg) translateX(-10px)}
 .hub-c.rm .hub-art span{display:grid;place-items:center;width:62px;height:88px;border-radius:9px;background:#fffdf6;border:1px solid #b9a77c;box-shadow:0 6px 4px rgba(0,0,0,.3);font:800 30px var(--f-display);color:#1b1b1b;line-height:1}.hub-c.rm .hub-art span:first-child{transform:rotate(-10deg) translateX(10px);color:#c8232c}.hub-c.rm .hub-art span:last-child{transform:rotate(9deg) translateX(-10px)}
 
@@ -3583,7 +3583,7 @@ async function dirReg(){
   }catch(e){}
 }
 function agoTxt(t){if(!t)return 'Hors ligne';const m=Math.max(1,Math.round((Date.now()-t)/60000));return 'Vu '+(m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'il y a '+Math.round(m/1440)+' j');}
-const GAMEN={flip7:'Flip 7',ronda:'Ronda',rami:'Rami',mytho:'Mytho',quiz:'Quiz',loupgarou:'Loup-Garou',skyjo:'Skyjo',kart:'Kart Racers',pool:'Billard Atelier',conges:'Congés malins',parking:'Parking Rush',sticks:'Sticks Race',brain:'Gros Cerveau'};
+const GAMEN={flip7:'Flip 7',ronda:'Ronda',rami:'Rami',mytho:'Mytho',quiz:'Quiz',loupgarou:'Loup-Garou',skyjo:'Skyjo',kart:'Kart Racers',pool:'Billard Atelier',conges:'Congés malins',parking:'Parking Rush',sticks:'Sticks Race',brain:'IQ Test'};
 function homeRefresh(){
   const o=$('home');if(!o)return;
   const rows=Object.keys(FR.dir||{}).map(sl=>{const i=FR.info[sl]||{},d=FR.dir[sl]||{};return{sl,name:i.name||d.n||sl,av:i.av||d.a||'',st:presState(sl),t:(FR.pres[sl]||{}).t||0,g:String((FR.pres[sl]||{}).g||'')};});
@@ -3698,7 +3698,7 @@ function showHub(){
     {id:'kart',cls:'kt',t:'course',title:'Kart Racers',sub:'Course de karts 3D : drift, objets, en ligne.',pl:'1–6 joueurs',dur:'~5 min',art:'<span>🏎️</span><span>🏁</span>'},
     {id:'pool',cls:'kt',t:'sport',title:'Billard Atelier',sub:'Billard 8 ball américain ou marocain : 1 contre 1 en ligne ou contre le robot.',pl:'1–2 joueurs',dur:'~8 min',art:'<span>🎱</span><span>🏆</span>'},
     {id:'parking',cls:'kt',t:'course',title:'Parking Rush',sub:'Gare ta voiture 3D dans la place avant l\'adversaire : 7 manches, 1 contre 1 en ligne ou entraînement.',pl:'1–2 joueurs',dur:'~6 min',art:'<span>🚗</span><span>🅿️</span>'},
-    {id:'brain',cls:'kt',t:'quiz',title:'Qui a le plus gros cerveau ?',sub:'4 épreuves de 30 s tirées au hasard parmi 12 jeux (cubes, suites, mémoire, puzzle, intrus…). Fais grossir ton cerveau et grimpe au classement !',pl:'1 joueur',dur:'~5 min',art:'<span>🧠</span><span>⚡</span>'},
+    {id:'brain',cls:'kt',t:'quiz',title:'IQ Test',sub:'4 épreuves de 30 s tirées au hasard parmi 12 jeux (cubes, suites, mémoire, puzzle, intrus…). Fais grossir ton cerveau et grimpe au classement !',pl:'1 joueur',dur:'~5 min',art:'<img class="iq" src="iqface.webp" alt="">'},
     {id:'sticks',cls:'kt',t:'course',title:'Sticks Race',sub:'Course de bonhommes : 7 stages de pièges, sorts, saute et freine. Solo ou en ligne jusqu\'à 6 joueurs !',pl:'1–6 joueurs',dur:'~4 min',art:'<span>🏃</span><span>☠️</span>'},
     {id:'conges',cls:'kt',t:'outil',title:'Congés malins',sub:'Outil : trouve les meilleures dates de congés pour un max de jours de repos (jours fériés France).',pl:'Solo',dur:'~2 min',art:'<span>🏖️</span><span>📅</span>'},
     {id:'quiz',cls:'qz',t:'quiz',title:'Quiz',sub:'8 thèmes, des questions pour tous, scanne le QR.',pl:'1–30 joueurs',dur:'~10 min',art:'<span>❓</span><span>🏆</span>'}
