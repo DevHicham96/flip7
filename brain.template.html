@@ -86,6 +86,24 @@ input:focus{border-color:var(--bl)}
 .pairs{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;width:min(92vw,400px)}
 .pairs button{appearance:none;border:0;border-radius:14px;aspect-ratio:3/4;background:var(--bl);color:#fff;font-size:clamp(28px,9vw,44px);box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;padding:0;font-weight:900;border:3px solid #fff}
 .pairs button.up{background:#fff}.pairs button.done{background:#d9ffe9;border-color:var(--gn)}
+.keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.keys button{appearance:none;border:0;border-radius:14px;background:#2a2d3a;color:#fff;font:900 30px 'Nunito';height:54px;box-shadow:0 5px 0 #121420;cursor:pointer;padding:0}
+.keys button:active{transform:translateY(4px);box-shadow:0 1px 0 #121420}.keys .z{grid-column:2}
+.buf{font:900 44px/1 'Nunito';color:#fff;min-height:48px;letter-spacing:.1em;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.cubes{width:min(70vw,260px);height:min(30vh,210px)}
+.eqn{display:flex;align-items:center;gap:8px;font:900 clamp(40px,12vw,60px) 'Nunito';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.eqn b{display:inline-block;width:1.1em;height:1.1em;background:#fff;border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(92vw,400px)}
+.ops button{appearance:none;border:0;border-radius:18px;font:900 40px 'Nunito';color:#fff;padding:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.25);cursor:pointer}
+.ops button:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.lad{background:linear-gradient(135deg,#3e4a2f,#2c3320);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;gap:8px;width:100%}
+.lad .rw{display:flex;gap:4px;padding:5px 8px;border-radius:99px;background:linear-gradient(90deg,#ffe58a,#ffa98a)}
+.lad .st{flex:1;text-align:center;font-size:22px;line-height:1.3;opacity:.28;filter:grayscale(1);position:relative}
+.lad .st.on{opacity:1;filter:none}.lad .st.cur{transform:scale(1.5);z-index:2;animation:bob 1.6s ease-in-out infinite}
+.lad .st.cur:after{content:"TOI";position:absolute;left:50%;top:-12px;transform:translateX(-50%);font:900 9px 'Nunito';background:#fff;color:#c9407f;border-radius:6px;padding:0 4px}
+.fh{display:flex;gap:8px;overflow-x:auto;width:100%;padding:2px 2px 8px}
+.fh div{flex:0 0 78px;background:#fff;border-radius:14px;padding:6px 4px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.16);font-weight:900}
+.fh div.me{background:#fff7d1}.fh small{display:block;font-size:11px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fh i{font-style:normal;font-size:26px;display:block}.fh em{font-style:normal;font-size:12px;color:var(--bl)}
 .small{font-size:13px;opacity:.75;font-weight:700;text-align:center}
 </style></head><body>
 <a id="bk" class="back" href="index.html">⬅ Retour aux jeux</a>
@@ -323,6 +341,58 @@ function gPairs(box,api){
   }
   window.__br.ans=-1;board();
 }
+function gSign(box,api){
+  let streak=0;const OPS=['−','+','×','÷'],COL=['#4aa8ff','#ff6b6b','#ffc233','#3ddc97'];
+  function gen(){
+    const lv=Math.min(5,Math.floor(streak/3));
+    for(let t=0;t<200;t++){
+      const o=R(0,3);let a,b;
+      if(o===1){a=R(2,20+lv*15);b=R(2,20+lv*15);}else if(o===0){a=R(6,30+lv*20);b=R(2,a-1);}
+      else if(o===2){a=R(2,9+lv);b=R(2,9+lv);}else{b=R(2,9);a=b*R(2,9+lv*2);}
+      const alt=[a-b,a+b,a*b,a%b===0?a/b:null],r=alt[o];
+      if(alt.filter(x=>x===r).length===1)return{a,b,o,r};
+    }
+    return{a:12,b:3,o:3,r:4};
+  }
+  function next(){
+    const Q=gen();window.__br.ans=Q.o;
+    box.innerHTML='<div class="hint">Quel est le signe manquant ?</div><div class="eqn">'+Q.a+'<b></b>'+Q.b+' = '+Q.r+'</div><div class="ops">'+OPS.map((o,i)=>'<button data-i="'+i+'" style="background:'+COL[i]+'">'+o+'</button>').join('')+'</div>';
+    box.querySelectorAll('.ops button').forEach(b=>b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(!api.alive()||box.dataset.l==='1')return;box.dataset.l='1';
+      if(+b.dataset.i===Q.o){streak++;api.add(12+Math.min(streak,5)*2);api.ok();}else{streak=0;api.sub(5);api.ko();}
+      api.later(()=>{box.dataset.l='0';next();},230);
+    }));
+  }
+  next();
+}
+function isoSVG(h,n){
+  const s=24,a=s*.866,b=s*.5,col=[['#ff7ab6','#e0447f','#b92d66'],['#bfe9ff','#8fc8ee','#6aa9d4']];
+  const cubes=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<h[i*n+j];k++)cubes.push([i,j,k]);
+  cubes.sort((p,q)=>(p[0]+p[1])-(q[0]+q[1])||p[2]-q[2]);
+  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;const out=[];
+  cubes.forEach(([i,j,k])=>{
+    const x=(i-j)*a,y=(i+j)*b-k*s,c=col[(i+j+k)%2];
+    const f=(pts,fill)=>{pts.forEach(q=>{mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});return'<polygon points="'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="'+fill+'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>';};
+    out.push(f([[x,y],[x+a,y+b],[x,y+2*b],[x-a,y+b]],c[0])+f([[x-a,y+b],[x,y+2*b],[x,y+2*b+s],[x-a,y+b+s]],c[1])+f([[x+a,y+b],[x,y+2*b],[x,y+2*b+s],[x+a,y+b+s]],c[2]));
+  });
+  const pad=6;return'<svg class="cubes" viewBox="'+(mnx-pad)+' '+(mny-pad)+' '+(mxx-mnx+2*pad)+' '+(mxy-mny+2*pad)+'">'+out.join('')+'</svg>';
+}
+function gCubes(box,api){
+  let streak=0,buf='',ans=0;
+  function next(){
+    const lv=Math.min(4,Math.floor(streak/3)),n=lv<1?2:3,mh=2+Math.min(2,lv);let h;
+    do{h=Array.from({length:n*n},()=>R(0,mh));ans=h.reduce((x,y)=>x+y,0);}while(ans<4||ans>(n===2?9:15));
+    buf='';window.__br.ans=ans;
+    box.innerHTML='<div class="hint">Combien de cubes ?</div>'+isoSVG(h,n)+'<div class="buf" id="buf">&nbsp;</div><div class="keys">'+[7,8,9,4,5,6,1,2,3,0].map(d=>'<button data-d="'+d+'"'+(d===0?' class="z"':'')+'>'+d+'</button>').join('')+'</div>';
+    box.querySelectorAll('.keys button').forEach(b=>b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(!api.alive()||box.dataset.l==='1')return;buf+=b.dataset.d;beep(400,.04);box.querySelector('#buf').textContent=buf;
+      if(buf.length>=String(ans).length){box.dataset.l='1';
+        if(+buf===ans){streak++;api.add(15+Math.min(streak,5)*2);api.ok();}else{streak=0;api.sub(5);api.ko();}
+        api.later(()=>{box.dataset.l='0';next();},300);}
+    }));
+  }
+  next();
+}
 const GAMES=[
   {id:'cases',cat:'mem',name:'Cases en mémoire',desc:'Des cases s’allument : mémorise-les puis retouche-les. Plus tu réussis, plus il y en a !',par:40,fn:gCases},
   {id:'simon',cat:'mem',name:'Suite de couleurs',desc:'Répète la suite de couleurs qui s’allument. Elle s’allonge à chaque réussite.',par:34,fn:gSimon},
@@ -334,11 +404,18 @@ const GAMES=[
   {id:'count',cat:'att',name:'Compte les bestioles',desc:'Compte combien d’emojis d’un type sont cachés parmi les autres.',par:260,fn:gCount},
   {id:'mole',cat:'att',name:'Chasse aux taupes',desc:'Tape les 🐹 qui sortent, mais ne touche surtout pas les 💣 !',par:260,fn:gMole},
   {id:'pairs',cat:'mem',name:'Paires d’emojis',desc:'Retourne les cartes et retrouve toutes les paires. Plus tu es rapide, plus il y a de plateaux !',par:100,fn:gPairs},
+  {id:'cubes',cat:'spa',name:'Compte les cubes',desc:'Combien de cubes dans cet empilement ? Pense à ceux qui sont cachés derrière !',par:170,fn:gCubes},
+  {id:'sign',cat:'mat',name:'Signe manquant',desc:'Complète l’équation avec le bon signe : − + × ÷',par:260,fn:gSign},
   {id:'mir',cat:'spa',name:'Miroir',desc:'Retrouve le reflet exact de la figure dans un miroir.',par:170,fn:gSpatial('mir')}
 ];
 const CATS={mem:{n:'Mémoire',e:'🧠',c:'#ff7ab6'},mat:{n:'Calcul',e:'➗',c:'#ffb02e'},att:{n:'Attention',e:'👀',c:'#4aa8ff'},spa:{n:'Spatial',e:'🧩',c:'#3ddc97'}};
+const STAGES=[['Microbe','🦠'],['Ver de terre','🪱'],['Escargot','🐌'],['Rat','🐀'],['Chat','🐈'],['Chien','🐕'],['Chèvre','🐐'],['Singe','🐒'],['Gorille','🦍'],['Orang-outan','🦧'],['Homme des cavernes','🧔'],['Écolier','🧒'],['Étudiant','🧑‍🎓'],['Intello','🤓'],['Chercheur','🧑‍💻'],['Scientifique','🧑‍🔬'],['Professeur','👨‍🏫'],['Martien','👽'],['Alien génial','👾'],['Robot','🤖'],['Cerveau galactique','🧠']];
+const stageOf=t=>Math.max(0,Math.min(20,Math.floor(t/1000*21)));
+const cm3=t=>Math.round(800+t*2.1);
+function ladder(st){const rows=[];for(let r=0;r<3;r++){let a=[];for(let i=0;i<7;i++){const k=r*7+i;a.push('<span class="st'+(k<=st?' on':'')+(k===st?' cur':'')+'">'+STAGES[k][1]+'</span>');}if(r%2)a.reverse();rows.push('<div class="rw">'+a.join('')+'</div>');}return'<div class="lad">'+rows.reverse().join('')+'</div>';}
+function hiscores(hl){const lb=LS.get('brain.lb',[]).slice(0,10);if(!lb.length)return'';return'<div style="width:100%"><div class="pill" style="margin-bottom:6px">🏆 Scores des amis</div><div class="fh">'+lb.map((e,i)=>'<div'+(e.d===hl?' class="me"':'')+'><small>#'+(i+1)+' '+esc(e.n)+'</small><i>'+STAGES[stageOf(e.s)][1]+'</i><em>'+cm3(e.s)+' cm³</em></div>').join('')+'</div></div>';}
 const TITLES=[[250,'Noix de cajou','🥜'],[450,'Petit cerveau','🐣'],[650,'Cerveau normal','🙂'],[850,'Gros cerveau','🤓'],[1050,'Énorme cerveau','🧠'],[9999,'Cerveau cosmique','🌌']];
-const titleOf=t=>TITLES.find(x=>t<x[0]);
+const titleOf=t=>{const k=STAGES[stageOf(t)];return[0,k[0],k[1]];};
 const toPts=(g,raw)=>Math.min(300,Math.round(300*raw/(g.par*1.5)));
 
 /* ---------- état / navigation ---------- */
@@ -353,7 +430,7 @@ function home(){
     '<div class="brainw">'+brain(.7,1)+'</div>'+
     '<div class="card"><input id="nm" maxlength="14" placeholder="Ton pseudo" value="'+esc(NAME)+'" autocomplete="off"><div style="height:12px"></div><button class="btn gn" id="go">▶ Jouer</button></div>'+
     '<div class="row"><button class="btn gh" id="lb">🏆 Classement</button></div>'+
-    (best?'<span class="pill">⭐ Meilleur score : '+best+'</span>':'')+'</div>');
+    (best?'<span class="pill">⭐ Meilleur : '+cm3(best)+' cm³</span>':'')+hiscores()+'</div>');
   $('#go').onclick=()=>{NAME=($('#nm').value.trim()||'Joueur').slice(0,14);LS.set('brain.name',NAME);start();};
   $('#lb').onclick=()=>lbView();
 }
@@ -415,13 +492,13 @@ function final(){
   const byCat={};G.res.forEach(r=>{(byCat[r.cat]=byCat[r.cat]||{p:0,n:0});byCat[r.cat].p+=r.pts;byCat[r.cat].n++;});
   const cats=Object.keys(byCat).map(c=>{const mx=byCat[c].n*300;return'<div class="cat"><span class="l">'+CATS[c].e+' '+CATS[c].n+'</span><span class="b"><i data-w="'+Math.round(byCat[c].p/mx*100)+'" style="background:'+CATS[c].c+'"></i></span><span class="v">'+byCat[c].p+'</span></div>';}).join('');
   go('<div class="wrap" style="padding-top:30px"><div class="brainw" style="min-height:'+Math.round(100+sc*120)+'px">'+brain(sc,mood)+'</div>'+
-    '<div class="card" style="text-align:center"><div style="font-weight:900;font-size:22px">'+t[2]+' '+t[1]+'</div><div class="tot">'+tot+'</div><p class="small" style="margin:0">Score cerveau · sur 1200</p>'+cats+'<p class="small" style="margin:10px 0 0">Classement sur cet appareil : <b>#'+rank+'</b></p></div>'+
-    '<div class="row"><button class="btn gn" id="rp">↻ Rejouer</button><button class="btn yl" id="sh">📤 Défier</button></div>'+
+    '<div class="card" style="text-align:center"><div style="font-weight:900;font-size:22px">'+t[2]+' Stade : '+t[1]+'</div><div class="tot">'+cm3(tot)+' <span style="font-size:24px">cm³</span></div><p class="small" style="margin:0">Taille du cerveau · score '+tot+' / 1200</p>'+cats+'<p class="small" style="margin:10px 0 0">Classement sur cet appareil : <b>#'+rank+'</b></p></div>'+
+    ladder(stageOf(tot))+hiscores(entry.d)+'<div class="row"><button class="btn gn" id="rp">↻ Rejouer</button><button class="btn yl" id="sh">📤 Défier</button></div>'+
     '<div class="row"><button class="btn gh" id="lb">🏆 Classement</button></div></div>');
   setTimeout(()=>document.querySelectorAll('.cat .b i').forEach(i=>i.style.width=i.dataset.w+'%'),60);
   $('#rp').onclick=start;$('#lb').onclick=()=>lbView(entry.d);
   $('#sh').onclick=()=>{
-    const txt='🧠 J’ai un « '+t[1]+' » : '+tot+' / 1200 à « Qui a le plus gros cerveau ? ». Tu fais mieux ?';
+    const txt='🧠 Mon cerveau est au stade « '+t[1]+' » : '+cm3(tot)+' cm³ à « Qui a le plus gros cerveau ? ». Tu fais mieux ?';
     if(navigator.share)navigator.share({text:txt,url:location.href}).catch(()=>{});
     else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+location.href).then(()=>{$('#sh').textContent='✔ Copié !';}).catch(()=>{});
   };
