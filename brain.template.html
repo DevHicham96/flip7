@@ -42,8 +42,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 @keyframes wave{to{transform:rotate(44deg)}}
 /* ---- bulle ---- */
 .host{position:absolute;right:1%;bottom:0;height:min(58vh,380px);aspect-ratio:521/448;z-index:3;pointer-events:none}
-.host .ph{position:absolute;left:0;bottom:3%;width:100%;height:auto;transform-origin:50% 100%;animation:hostBob 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
-.host.cheer .ph{animation:hostCheer .9s ease-in-out infinite}
+.host .ph{position:absolute;left:0;bottom:3%;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+
 @keyframes hostCheer{50%{transform:translateY(-3%) rotate(1.2deg) scale(1.02)}}
 .host .pod{position:absolute;left:-10%;bottom:-3%;width:120%;height:auto;overflow:visible}
 .q{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:0 4vw}
