@@ -264,7 +264,7 @@ const T={dur:30000,fast:false,ans:null};
 window.__br2=T;
 
 /* ---------- données ---------- */
-const HQ_ST=[0];
+const HQ_ST=[0,1];
 const HAVE_ST=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20];
 const STAGES=[['Microbe','🦠'],['Ver de terre','🪱'],['Escargot','🐌'],['Rat','🐀'],['Chat','🐈'],['Chien','🐕'],['Chèvre','🐐'],['Singe','🐒'],['Gorille','🦍'],['Orang-outan','🦧'],['Néandertalien','🧔'],['Écolier','🧒'],['Étudiant','🧑‍🎓'],['Intello','🤓'],['Chercheur','🧑‍💻'],['Scientifique','🧑‍🔬'],['Professeur','👨‍🏫'],['Martien','👽'],['Alien génial','👾'],['Robot','🤖'],['Cerveau galactique','🧠']];
 const stIcon=i=>HQ_ST.indexOf(i)>=0?'<img class="si hq" alt="" src="stages/h'+String(i).padStart(2,'0')+'.webp">':HAVE_ST.indexOf(i)>=0?'<img class="si" alt="" src="stages/s'+String(i).padStart(2,'0')+'.webp">':STAGES[i][1];
