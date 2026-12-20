@@ -113,13 +113,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 .mf{position:absolute;inset:60px 6px 8px 6px}
 .cd{position:absolute;width:var(--cw);height:calc(var(--cw)*1.32);perspective:600px;cursor:pointer;transition:opacity .4s,transform .4s;animation:cdIn .45s cubic-bezier(.2,1.4,.4,1) backwards}
 @keyframes cdIn{from{transform:scale(.2) rotate(40deg);opacity:0}}
-.cd .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s}
-.cd.up .in{transform:rotateY(180deg)}
-.cd .fa,.cd .ba{position:absolute;inset:0;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cd .fa,.cd .ba{position:absolute;inset:0;border-radius:9px;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cd .ba{background:repeating-conic-gradient(from 0deg,#8d8f96 0 9deg,#5f6168 9deg 18deg)}
 .cd .ba svg{width:62%}
-.cd .fa{transform:rotateY(180deg)}
 .cd .fa svg{width:62%}
+.cd{touch-action:manipulation}
+.cd .in{position:absolute;inset:0}
+.cd .fa{opacity:0;animation:hideFa .32s both}.cd .ba{animation:showBa .32s both}
+.cd.up .in{animation:flipA .32s both}.cd:not(.up) .in{animation:flipA .32s both}
+.cd.up .fa{animation:showFa .32s both}.cd.up .ba{animation:hideBa .32s both}
+@keyframes flipA{0%{transform:scaleX(1)}50%{transform:scaleX(.02)}100%{transform:scaleX(1)}}
+@keyframes showFa{0%,49%{opacity:0}50%,100%{opacity:1}}@keyframes hideBa{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes hideFa{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes showBa{0%,49%{opacity:0}50%,100%{opacity:1}}
 .cd.gone{opacity:0;transform:scale(1.25) translateY(-18px);pointer-events:none}
 .cd.bad{animation:shk .4s}
 @keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
@@ -488,7 +493,7 @@ function gMem(api){
     const cw=Math.min(86,Math.floor(Math.sqrt(W*H*.4/(deck.length*1.32)))),ch=cw*1.32,pos=[];
     let gap=cw*.35;
     deck.forEach(()=>{let ok=false,x,y;for(let t=0;t<400&&!ok;t++){x=R(0,Math.max(0,Math.floor(W-cw)));y=R(0,Math.max(0,Math.floor(H-ch)));ok=pos.every(q=>Math.abs(q[0]-x)>cw+gap||Math.abs(q[1]-y)>ch+gap);if(t%100===99)gap*=.6;}pos.push([x,y]);});
-    left=np;sel=[];lock=true;
+    left=np;sel=[];lock=true;const wd=setInterval(()=>{if(!api.alive()||!box.contains(f)){clearInterval(wd);return;}if(lock&&sel.length<2&&!f.querySelector('.cd.up:not(.gone)'))lock=false;},700);
     deck.forEach((sy,i)=>{
       const d=document.createElement('div');d.className='cd up';d.dataset.k=sy[0];d.style.cssText='left:'+pos[i][0]+'px;top:'+pos[i][1]+'px;--cw:'+cw+'px;rotate:'+R(-9,9)+'deg;animation-delay:'+(i*60)+'ms';
       d.innerHTML='<div class="in"><div class="ba">'+brainSVG('#c8cad0','#f4f4f6',false,60)+'</div><div class="fa" style="background:'+sy[2]+'">'+symSVG(sy[0],sy[1])+'</div></div>';
