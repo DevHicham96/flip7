@@ -68,6 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 .lface{position:relative;flex:none;width:clamp(56px,15vmin,110px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;background:#cfe9f2;box-shadow:0 6px 0 #b5156c,0 12px 18px rgba(0,0,0,.35);transform:rotate(8deg);animation:logoB 2.6s ease-in-out infinite}
 .lface img{position:absolute;width:200%;left:-46%;top:-6%}
 .logo{display:flex;align-items:center;justify-content:center;gap:2vmin}.logo .lt{min-width:0}
+.si.hq{border-radius:0;box-shadow:none;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .si{width:1.25em;height:1.25em;border-radius:22%;object-fit:cover;vertical-align:middle;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .sk .si{width:min(26vmin,150px);height:min(26vmin,150px);animation:siBob 3s ease-in-out infinite}
 .frame i{display:contents}
@@ -263,9 +264,10 @@ const T={dur:30000,fast:false,ans:null};
 window.__br2=T;
 
 /* ---------- données ---------- */
+const HQ_ST=[0];
 const HAVE_ST=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20];
 const STAGES=[['Microbe','🦠'],['Ver de terre','🪱'],['Escargot','🐌'],['Rat','🐀'],['Chat','🐈'],['Chien','🐕'],['Chèvre','🐐'],['Singe','🐒'],['Gorille','🦍'],['Orang-outan','🦧'],['Néandertalien','🧔'],['Écolier','🧒'],['Étudiant','🧑‍🎓'],['Intello','🤓'],['Chercheur','🧑‍💻'],['Scientifique','🧑‍🔬'],['Professeur','👨‍🏫'],['Martien','👽'],['Alien génial','👾'],['Robot','🤖'],['Cerveau galactique','🧠']];
-const stIcon=i=>HAVE_ST.indexOf(i)>=0?'<img class="si" alt="" src="stages/s'+String(i).padStart(2,'0')+'.webp">':STAGES[i][1];
+const stIcon=i=>HQ_ST.indexOf(i)>=0?'<img class="si hq" alt="" src="stages/h'+String(i).padStart(2,'0')+'.webp">':HAVE_ST.indexOf(i)>=0?'<img class="si" alt="" src="stages/s'+String(i).padStart(2,'0')+'.webp">':STAGES[i][1];
 const stageOf=c=>Math.max(0,Math.min(20,Math.floor(c/143)));
 const CATS=[
   {id:'ana',n:'Analyse',c:'#f08a78',ic:'⚙'},
