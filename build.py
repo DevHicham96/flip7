@@ -24,6 +24,7 @@ os.makedirs('dist',exist_ok=True)
 import shutil
 if os.path.isdir('sounds'):shutil.copytree('sounds','dist/sounds',dirs_exist_ok=True)
 if os.path.isfile('vendor/three.min.js'):shutil.copy('vendor/three.min.js','dist/three.min.js')
+if os.path.isdir('stages'):shutil.copytree('stages','dist/stages',dirs_exist_ok=True)
 if os.path.isfile('iqface.webp'):shutil.copy('iqface.webp','dist/iqface.webp')
 if os.path.isdir('kart'):shutil.copytree('kart','dist/kart',dirs_exist_ok=True)
 if os.path.isdir('avatars'):shutil.copytree('avatars','dist/avatars',dirs_exist_ok=True)

@@ -68,6 +68,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 .lface{position:relative;flex:none;width:clamp(56px,15vmin,110px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;background:#cfe9f2;box-shadow:0 6px 0 #b5156c,0 12px 18px rgba(0,0,0,.35);transform:rotate(8deg);animation:logoB 2.6s ease-in-out infinite}
 .lface img{position:absolute;width:200%;left:-46%;top:-6%}
 .logo{display:flex;align-items:center;justify-content:center;gap:2vmin}.logo .lt{min-width:0}
+.si{width:1.25em;height:1.25em;border-radius:22%;object-fit:cover;vertical-align:middle;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sk .si{width:min(26vmin,150px);height:min(26vmin,150px);animation:siBob 3s ease-in-out infinite}
+.frame i{display:contents}
+.frame .si{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none;animation:none}
+.pf .sk{filter:none!important;animation:none!important}
+.lbl .si{width:30px;height:30px}.st .si{width:1.4em;height:1.4em;margin-right:.2em}
+@keyframes siBob{50%{transform:translateY(-3%) scale(1.03)}}
 .bub{position:absolute;z-index:5;background:#fff;color:#1d1a22;border-radius:16px;padding:14px 18px;font:600 clamp(13px,2.5vmin,18px)/1.3 var(--F);box-shadow:0 5px 0 rgba(0,0,0,.14);max-width:min(44vw,340px);min-height:60px;text-align:center;right:max(18%,150px);top:9%;bottom:auto}
 .bub:after{content:"";position:absolute;right:-8px;bottom:14px;border:9px solid transparent;border-left-color:#fff;border-right:0;transform:rotate(18deg)}
 .bub b{font-weight:700;text-transform:uppercase}
@@ -174,7 +181,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 .mtop{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;z-index:9}
 .ib{width:42px;height:34px;border-radius:7px;border:3px solid #fff;background:#1d1d24;color:#fff;font-size:18px;cursor:pointer;padding:0}
 .gopro{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:calc(max(8px,env(safe-area-inset-bottom)) + 34px);z-index:6;appearance:none;border:0;background:linear-gradient(#ffe36b,#e8a800);border-radius:99px;padding:7px 16px;font:400 15px var(--L);color:#6b3d00;box-shadow:0 4px 0 #a06c00;cursor:pointer}
-@media (orientation:portrait){.tv{top:clamp(120px,22vh,200px);height:min(30vh,260px)}@media (orientation:portrait){.bub.up{top:6%;bottom:auto}.bub.up:after{display:none}}
+@media (orientation:portrait){.tv{top:clamp(120px,22vh,200px);height:min(30vh,260px)}.host{height:min(34vh,280px);right:50%;transform:translateX(50%)}.bub.up{top:6%;bottom:auto}.bub.up:after{display:none}}
 /* ---- radar / cerveau / résultats ---- */
 .rd{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(78vmin,440px);aspect-ratio:1;z-index:4}
 @media (orientation:landscape){.rd{left:34%}}
@@ -256,7 +263,9 @@ const T={dur:30000,fast:false,ans:null};
 window.__br2=T;
 
 /* ---------- données ---------- */
+const HAVE_ST=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20];
 const STAGES=[['Microbe','🦠'],['Ver de terre','🪱'],['Escargot','🐌'],['Rat','🐀'],['Chat','🐈'],['Chien','🐕'],['Chèvre','🐐'],['Singe','🐒'],['Gorille','🦍'],['Orang-outan','🦧'],['Néandertalien','🧔'],['Écolier','🧒'],['Étudiant','🧑‍🎓'],['Intello','🤓'],['Chercheur','🧑‍💻'],['Scientifique','🧑‍🔬'],['Professeur','👨‍🏫'],['Martien','👽'],['Alien génial','👾'],['Robot','🤖'],['Cerveau galactique','🧠']];
+const stIcon=i=>HAVE_ST.indexOf(i)>=0?'<img class="si" alt="" src="stages/s'+String(i).padStart(2,'0')+'.webp">':STAGES[i][1];
 const stageOf=c=>Math.max(0,Math.min(20,Math.floor(c/143)));
 const CATS=[
   {id:'ana',n:'Analyse',c:'#f08a78',ic:'⚙'},
@@ -785,7 +794,7 @@ async function renderLB(el){
   let L=await lbTop(),shared=!!L;if(!L)L=localTop();
   if(r!==RUN||!el.isConnected)return;
   const me=slug(DB().name||'');
-  el.innerHTML='<div class="lbl">'+(L.length?L.map((x,i)=>'<div class="r'+(slug(x.name)===me?' me':'')+'"><b>'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</b><i style="font-style:normal">'+STAGES[stageOf(x.best)][1]+'</i><span>'+esc(x.name)+'</span><em>'+x.best+' cm³</em></div>').join(''):'<div style="text-align:center;padding:10px">Aucun score pour l’instant.</div>')+(shared?'':'<div style="font-size:11px;text-align:center;opacity:.6;padding-top:6px">Classement local (serveur indisponible)</div>')+'</div>';
+  el.innerHTML='<div class="lbl">'+(L.length?L.map((x,i)=>'<div class="r'+(slug(x.name)===me?' me':'')+'"><b>'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</b><i style="font-style:normal">'+stIcon(stageOf(x.best))+'</i><span>'+esc(x.name)+'</span><em>'+x.best+' cm³</em></div>').join(''):'<div style="text-align:center;padding:10px">Aucun score pour l’instant.</div>')+(shared?'':'<div style="font-size:11px;text-align:center;opacity:.6;padding-top:6px">Classement local (serveur indisponible)</div>')+'</div>';
 }
 function friends(s){
   const ov=document.createElement('div');ov.className='mini';
@@ -798,7 +807,7 @@ function profile(){
   const bc=CATS.map(c=>({c,b:bst(d.cat[c.id]),a:avg(d.cat[c.id])})).sort((x,y)=>y.b-x.b)[0];
   const s=screen('bg-grey','<div class="rb">PROFIL</div><div class="pf">'+
     '<div class="c l"><h2>Meilleur / Moyenne</h2>'+CATS.map(c=>'<div class="row">'+iconHTML(c)+'<span>'+c.n+'</span>⭐ '+bst(d.cat[c.id])+' · '+avg(d.cat[c.id])+'</div>').join('')+'</div>'+
-    '<div class="c m"><h2>'+STAGES[st][0]+'</h2><div class="sk">'+STAGES[st][1]+'</div><div class="st2">'+(st<20?(nx?((st+1)*143-best)+' cm³ avant « '+nx[0]+' »':''):'Stade maximum !')+'</div><div class="bar">'+best+' <small>CM³</small></div></div>'+
+    '<div class="c m"><h2>'+STAGES[st][0]+'</h2><div class="sk">'+stIcon(st)+'</div><div class="st2">'+(st<20?(nx?((st+1)*143-best)+' cm³ avant « '+nx[0]+' »':''):'Stade maximum !')+'</div><div class="bar">'+best+' <small>CM³</small></div></div>'+
     '<div class="c r"><h2>'+esc(d.name||'Joueur')+'</h2><div class="st2"><b>'+d.games+'</b>parties jouées</div><div class="st2"><b>'+(d.hist.length?cur:0)+' cm³</b>dernière partie</div><div class="st2"><b>'+(d.games&&bc?bc.c.n:'—')+'</b>meilleure zone</div><div class="st2"><b>'+d.tokens+'</b>jetons</div></div></div>'+
     '<div class="rbtns"><button class="yb" id="pBack">MENU PRINCIPAL</button><button class="yb" id="pPlay">JOUER</button></div>');
   $('#pBack',s).onclick=menu;$('#pPlay',s).onclick=()=>{if(!DB().name)menu();else startGame();};
@@ -836,7 +845,7 @@ function radar(){
   $('.tick',s).onclick=()=>{sTick();reveal();};
 }
 function reveal(){
-  const res=G.res,st=stageOf(res.total),s=screen('bg-grey','<div class="rv"><div class="b3" id="rb3"></div><div class="cc"><span id="ccn">0</span> <small>cm³</small></div><div class="st" id="stn" hidden>'+STAGES[st][1]+' '+STAGES[st][0]+'</div></div>'+hostHTML('cheer')+'<div class="bub pop up"><span class="bt"></span>'+TICKB+'</div><div class="strip"></div>');
+  const res=G.res,st=stageOf(res.total),s=screen('bg-grey','<div class="rv"><div class="b3" id="rb3"></div><div class="cc"><span id="ccn">0</span> <small>cm³</small></div><div class="st" id="stn" hidden>'+stIcon(st)+' '+STAGES[st][0]+'</div></div>'+hostHTML('cheer')+'<div class="bub pop up"><span class="bt"></span>'+TICKB+'</div><div class="strip"></div>');
   const c3=mount3D($('#rb3',s),{scale:.45});CLEAN.push(()=>c3.dispose());
   const mouth=$('#mouth',s);
   ramp(0,res.total,2200,v=>{$('#ccn',s).textContent=Math.round(v);c3.setScale(.45+Math.min(1.2,v/2600)*1);if(Math.random()<.2)beep(300+v/6,.03,'square',.03);},()=>{
@@ -848,7 +857,7 @@ function reveal(){
 const TIPS=['Le bonus « sans faute » est accordé quand tu ne fais aucune erreur dans les 4 épreuves.','Tu ne gagnes aucun jeton si tu quittes une épreuve en cours de route.','Plus tu enchaînes de bonnes réponses vite, plus les épreuves deviennent difficiles… et rapportent !','Dans le puzzle, touche une pièce puis la place noire : pratique sur téléphone.','Invite tes amis à battre ton score avec le bouton « Défier » !'];
 function results(tab,ti){
   const res=G.res,st=stageOf(res.total);ti=ti||0;
-  const s=screen('','<div class="res"></div><div class="rb">ENCORE UNE PARTIE ★ ENCORE PLUS MALIN</div><div class="rbox"><div class="rtop"><div class="rleft"><h3>Ton score : '+res.total+'</h3><p>Jetons : +'+res.toks+'</p><div class="tabs"><button data-t="score">SCORE</button><button data-t="tokens">JETONS</button><button data-t="top">CLASSEMENT</button><button data-t="tips">ASTUCES</button></div><div class="tp" id="tp"></div></div><div class="rright"><div class="frame"><i>'+STAGES[st][1]+'</i></div><small>'+STAGES[st][0]+'</small></div></div></div><div class="guest">'+hostHTML()+'</div><div class="rbtns"><button class="yb" id="rM">MENU PRINCIPAL</button><button class="yb" id="rSh">DÉFIER</button><button class="yb" id="rA">REJOUER</button></div>');
+  const s=screen('','<div class="res"></div><div class="rb">ENCORE UNE PARTIE ★ ENCORE PLUS MALIN</div><div class="rbox"><div class="rtop"><div class="rleft"><h3>Ton score : '+res.total+'</h3><p>Jetons : +'+res.toks+'</p><div class="tabs"><button data-t="score">SCORE</button><button data-t="tokens">JETONS</button><button data-t="top">CLASSEMENT</button><button data-t="tips">ASTUCES</button></div><div class="tp" id="tp"></div></div><div class="rright"><div class="frame"><i>'+stIcon(st)+'</i></div><small>'+STAGES[st][0]+'</small></div></div></div><div class="guest">'+hostHTML()+'</div><div class="rbtns"><button class="yb" id="rM">MENU PRINCIPAL</button><button class="yb" id="rSh">DÉFIER</button><button class="yb" id="rA">REJOUER</button></div>');
   $$('.tabs button',s).forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.onclick=()=>results(b.dataset.t);});
   const tp=$('#tp',s);
   if(tab==='score')tp.innerHTML='<table>'+CATS.map((c,i)=>'<tr><td>'+iconHTML(c).replace('class="i"','class="i" style="display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:12px;margin-right:6px;background:'+c.c+'"').replace(/style="background:[^"]*"><\/span>|<\/span>/,'</span>')+c.n+'</td><td>'+G.sc[i]+'</td></tr>').join('')+'<tr class="t"><td>Taille du cerveau</td><td>'+res.total+' cm³</td></tr></table>';
