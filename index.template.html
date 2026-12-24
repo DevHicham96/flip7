@@ -890,6 +890,16 @@ h2{color:#E8632B;text-shadow:0 2px 0 rgba(255,246,210,.9),0 3px 0 rgba(120,60,10
 .hub-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}.hub-c.f7 .hub-art .logo{width:min(100%,250px);height:auto;max-height:100px}.hub-c small{overflow-wrap:anywhere}
 .hub-c{display:grid;gap:8px;justify-items:center;padding:16px;border-radius:20px;cursor:pointer;font:inherit;color:#4A2B10;background:radial-gradient(ellipse at 50% 15%,#FFF7D6,#F3E0A0);border:4px solid #7A4A24;box-shadow:0 0 0 2px #3b2010,inset 0 0 0 2px #B88B45,0 8px 0 #3b2010,0 16px 24px rgba(0,0,0,.3);transition:transform .15s}
 .hub-c:hover{transform:translateY(-6px) rotate(-.6deg)}.hub-c:active{transform:translateY(2px)}
+.hub-news{display:flex;flex-direction:column;gap:10px;margin:2px 0 14px}
+.hub-nh{font:800 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#ffd23d;display:flex;align-items:center;gap:8px}
+.hub-nh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,210,61,.5),transparent)}
+.hub-np{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;text-align:left}
+.hub-np img{grid-row:1/4;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;align-self:center}
+.hub-np .nd{font:600 11px var(--f-body);opacity:.7;display:flex;gap:8px;align-items:center}
+.hub-np .nd i{font-style:normal;background:#ff4d8d;color:#fff;border-radius:99px;padding:1px 8px;font-weight:800;letter-spacing:.06em}
+.hub-np b{font:800 16px var(--f-body);display:block}
+.hub-np p{margin:0;font:500 13px/1.4 var(--f-body);opacity:.88}
+.hub-np button{justify-self:start;margin-top:4px;border:0;border-radius:99px;background:#ffd23d;color:#3a2600;font:800 12px var(--f-body);padding:6px 14px;cursor:pointer}
 .hub-art img.iq{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #fff;background:#cfe9f2;box-shadow:0 6px 0 rgba(0,0,0,.28),0 10px 16px rgba(0,0,0,.3)}.hub-art{min-height:130px;display:flex;align-items:center;justify-content:center;gap:0}.hub-art svg{height:100px;width:auto}
 .hub-c.rd .hub-art img{width:84px;height:auto;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}.hub-c.rd .hub-art img:first-child{transform:rotate(-9deg) translateX(10px)}.hub-c.rd .hub-art img:last-child{transform:rotate(8deg) translateX(-10px)}
 .hub-c.rm .hub-art span{display:grid;place-items:center;width:62px;height:88px;border-radius:9px;background:#fffdf6;border:1px solid #b9a77c;box-shadow:0 6px 4px rgba(0,0,0,.3);font:800 30px var(--f-display);color:#1b1b1b;line-height:1}.hub-c.rm .hub-art span:first-child{transform:rotate(-10deg) translateX(10px);color:#c8232c}.hub-c.rm .hub-art span:last-child{transform:rotate(9deg) translateX(-10px)}
@@ -3713,10 +3723,12 @@ function showHub(){
       h('div',{class:'hub-m'},h('i',null,'👥 '+g.pl),h('i',null,'⏱ '+g.dur)),h('span',{class:'hub-go'},'Jouer ›'))));
   };
   draw();
+  const NEWS=[{d:'24 déc. 2026',tag:'NOUVEAU',img:'iqface.webp',t:'Le dernier jeu est arrivé : IQ Test !',x:'4 épreuves de 30 s tirées au hasard parmi 12 mini-jeux. Fais grossir ton cerveau (du microbe au cerveau galactique), décor 3D et classement des meilleurs scores.',g:'brain',b:'Jouer à IQ Test ›'}];
+  const news=h('div',{class:'hub-news'},h('div',{class:'hub-nh'},'📰 Nouveautés'),...NEWS.map(n=>h('article',{class:'hub-np'},h('img',{src:n.img,alt:''}),h('div',{class:'nd'},h('i',null,n.tag),n.d),h('b',null,n.t),h('p',null,n.x),h('button',{type:'button',onclick:()=>choose(n.g)},n.b))));
   const ov=h('div',{id:'hub',role:'dialog','aria-label':'Choix du jeu'},
     (db&&!devOn)?h('button',{class:'hub-back',type:'button',onclick:()=>{hideHub();hubWanted=true;showHome();}},'🏠 Accueil'):null,
     h('div',{class:'hub-in'},
-      h('h2',null,nm?'Salut '+nm+' !':'Bienvenue !'),h('p',{class:'hub-s'},'À quel jeu veux-tu jouer ?'),fl,grid));
+      h('h2',null,nm?'Salut '+nm+' !':'Bienvenue !'),h('p',{class:'hub-s'},'À quel jeu veux-tu jouer ?'),news,fl,grid));
   document.body.append(ov);
 }
 
