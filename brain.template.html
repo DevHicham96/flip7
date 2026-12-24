@@ -387,7 +387,7 @@ function makeEnv(Th,ren){
   panel(0xffffff,9,0,5.6,0,12,.2,0);panel(0xfff1d6,6,-9.8,1,0,8,5,Math.PI/2);panel(0xbcd8ff,5,9.8,0,2,8,4,-Math.PI/2);panel(0xff9bd0,3,0,-1,-9.8,12,3,0);panel(0xffffff,2.5,0,-5.8,0,14,.1,0);
   const pm=new Th.PMREMGenerator(ren);ENVTEX=pm.fromScene(es,.03).texture;pm.dispose();return ENVTEX;
 }
-const BGPAL={'bg-pink':[0xff7a9a,0xffc14d,0xffffff,0xff5a8a],'bg-yellow':[0xffb23d,0xff7a59,0xffffff,0x6c8cff],'bg-green':[0x35c98a,0xffd23d,0xffffff,0x2d9cdb],'bg-blue':[0x4a90ff,0xff7ab8,0xffffff,0x8d6bff],'bg-grey':[0xb9a6ff,0x5ad1ff,0xffffff,0xffa24d],'bg-night':[0x9a6bff,0xff5aa8,0x5ad1ff,0xffd23d],'bg-sun':[0xffffff,0xffd23d,0xff6a6a,0x2dbbc0]};
+const BGPAL={'bg-pink':[0xff7a9a,0xffc14d,0xb06bff,0xff5a8a],'bg-yellow':[0xffb23d,0xff7a59,0xb06bff,0x6c8cff],'bg-green':[0x35c98a,0xffd23d,0xff6a9a,0x2d9cdb],'bg-blue':[0x4a90ff,0xff7ab8,0xffd23d,0x8d6bff],'bg-grey':[0xb9a6ff,0x5ad1ff,0xff6a9a,0xffa24d],'bg-night':[0x9a6bff,0xff5aa8,0x5ad1ff,0xffd23d],'bg-sun':[0xff9a3d,0xffd23d,0xff6a6a,0x2dbbc0]};
 const BG3={ready:false,pending:null};
 function bg3dInit(){
   if(BG3.init||REDUCE||T.fast)return;BG3.init=true;
@@ -419,9 +419,9 @@ function bg3dInit(){
     let t0=performance.now(),last=t0;
     (function loop(now){
       requestAnimationFrame(loop);
-      if(!BG3.host||document.hidden||!BG3.host.isConnected)return;
+      if(!BG3.host||document.hidden||!BG3.host.isConnected||st.mode==='game')return;
       const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
-      st.camX+=(st.tx*1.3-st.camX)*.05;st.camY+=(-st.ty*.8-st.camY)*.05;st.spd+=(st.mode==='game'?.35-st.spd:1-st.spd)*.05;st.top+=((st.mode==='game'?.55:1)-st.top)*.06;
+      st.camX+=(st.tx*1.3-st.camX)*.05;st.camY+=(-st.ty*.8-st.camY)*.05;st.spd+=(st.mode==='game'?.35-st.spd:1-st.spd)*.05;st.top=st.mode==='game'?0:1;
       cam.position.x=st.camX;cam.position.y=st.camY;cam.lookAt(0,0,-2);cv.style.opacity=st.top;
       for(let i=0;i<4;i++)st.cur[i].lerp(st.tgt[i],.045);
       objs.forEach((o,i)=>{const m=o.mesh;m.material.color.copy(st.cur[o.ci]);m.material.sheenColor.copy(st.cur[(o.ci+1)%4]);
