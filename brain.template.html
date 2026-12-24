@@ -236,6 +236,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#15101c;font-family:va
 .pf .row{display:flex;align-items:center;gap:8px;background:#e6e8ec;border-radius:8px;padding:5px 8px;font:700 clamp(12px,2.6vmin,16px) var(--F)}
 .pf .row .i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex:0 0 auto}
 .pf .row span{flex:1}
+.hs .st2{font:600 13px/1.25 var(--F);text-align:center;color:#444;background:#f3efe6;border-radius:10px;padding:6px}.hs .st2 b{display:block;font-size:17px;color:#222}
+.hs .pc .si{width:64px;height:64px}
+.lbl .r:active{filter:brightness(.95)}
 .pf .st2{font:600 clamp(11px,2.3vmin,14px)/1.25 var(--F);text-align:center;color:#444}
 .pf .st2 b{display:block;font-size:1.3em;color:#222}
 @media (orientation:portrait){.pf{flex-direction:column;overflow:auto;align-items:center}.pf .l,.pf .m,.pf .r{max-width:92vw;flex:0 0 auto;width:92vw}}
@@ -856,19 +859,32 @@ async function lbDb(){
   return LBD||null;
 }
 const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16)||'anon';
-async function lbSubmit(name,score){
+async function lbSubmit(name,score,d0){
   const d=await lbDb();if(!d)return;
-  try{const r=d.F.doc(d.fs,'game/brainlb_'+slug(name)),x=await d.F.getDoc(r);
-    if(!x.exists()||(x.data().best||0)<score)await d.F.setDoc(r,{name:String(name).slice(0,16),best:score,t:Date.now()});}catch(e){}
+  try{const r=d.F.doc(d.fs,'game/brainlb_'+slug(name)),x=await d.F.getDoc(r),o=x.exists()?x.data():{};
+    const cb=CATS.map((c,i)=>Math.max((o.cb&&o.cb[i])||0,d0?bstA(d0.cat[c.id]):0)),ca=CATS.map(c=>d0?avgA(d0.cat[c.id]):0);
+    const rec=((o.rec||[]).concat([score])).slice(-10);
+    await d.F.setDoc(r,{name:String(name).slice(0,16),best:Math.max(o.best||0,score),t:Date.now(),last:score,games:Math.max((o.games||0)+1,d0?d0.games:0),tokens:d0?d0.tokens:(o.tokens||0),cb,ca,rec});}catch(e){}
 }
+const bstA=a=>a&&a.length?Math.max(...a):0,avgA=a=>a&&a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
 async function lbTop(){
   const d=await lbDb();if(!d)return null;
   try{const q=await d.F.getDocs(d.F.collection(d.fs,'game'));
     return q.docs.filter(x=>x.id.startsWith('brainlb_')).map(x=>x.data()).filter(x=>x&&x.name&&x.best).sort((a,b)=>b.best-a.best).slice(0,15);}catch(e){return null;}
 }
 function localTop(){
-  const m={};DB().hist.forEach(h=>{if(!m[h.n]||m[h.n]<h.s)m[h.n]=h.s;});
-  return Object.keys(m).map(n=>({name:n,best:m[n]})).sort((a,b)=>b.best-a.best).slice(0,15);
+  const d=DB(),m={};d.hist.forEach(h=>{if(!m[h.n]||m[h.n]<h.s)m[h.n]=h.s;});
+  return Object.keys(m).map(n=>{const o={name:n,best:m[n]};if(slug(n)===slug(d.name||'')){o.games=d.games;o.tokens=d.tokens;o.cb=CATS.map(c=>bstA(d.cat[c.id]));o.ca=CATS.map(c=>avgA(d.cat[c.id]));o.last=d.hist.length?d.hist[d.hist.length-1].s:0;o.rec=d.hist.slice(-10).map(h=>h.s);}return o;}).sort((a,b)=>b.best-a.best).slice(0,15);
+}
+function playerCard(x,rank,host){
+  const st=stageOf(x.best),has=x.games!=null,ov=document.createElement('div');ov.className='mini';
+  const rec=(x.rec||[]).slice(-10),mx=Math.max(1,...rec);
+  ov.innerHTML='<div class="hs" style="text-align:center"><div style="display:flex;align-items:center;gap:10px;justify-content:center"><i class="pc" style="font-style:normal;width:64px;height:64px;display:block">'+stIcon(st)+'</i><div style="text-align:left"><h2 style="margin:0;background:none;box-shadow:none;padding:0;color:#222;font-size:22px">'+esc(x.name)+'</h2><div style="font-size:13px;opacity:.75">#'+rank+' · '+STAGES[st][0]+'</div></div></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0"><div class="st2"><b>'+x.best+' cm³</b>meilleur score</div><div class="st2"><b>'+(has?x.games:'—')+'</b>parties jouées</div><div class="st2"><b>'+(x.last!=null?x.last+' cm³':'—')+'</b>dernière partie</div><div class="st2"><b>'+(x.tokens!=null?x.tokens:'—')+'</b>jetons</div></div>'+
+    (x.cb?'<div style="text-align:left;font-weight:600;font-size:13px">'+CATS.map((c,i)=>'<div style="display:flex;align-items:center;gap:8px;padding:3px 0">'+iconHTML(c)+'<span style="flex:1">'+c.n+'</span><span>'+ico('ui',7)+' '+x.cb[i]+(x.ca?' · moy. '+x.ca[i]:'')+'</span></div>').join('')+'</div>':'<div style="font-size:12px;opacity:.65">Détails disponibles après sa prochaine partie.</div>')+
+    (rec.length>1?'<div style="margin-top:8px;font-size:12px;opacity:.7;text-align:left">Dernières parties</div><div style="display:flex;align-items:flex-end;gap:3px;height:44px">'+rec.map(v=>'<i style="flex:1;background:#e0201f;border-radius:3px 3px 0 0;height:'+Math.max(6,Math.round(v/mx*100))+'%" title="'+v+'"></i>').join('')+'</div>':'')+
+    '<button class="yb" style="width:100%;margin-top:10px">Fermer</button></div>';
+  host.appendChild(ov);$('.yb',ov).onclick=()=>ov.remove();
 }
 async function renderLB(el){
   el.innerHTML='<div class="lbl" style="text-align:center;padding:10px">Chargement du classement…</div>';
@@ -876,7 +892,8 @@ async function renderLB(el){
   let L=await lbTop(),shared=!!L;if(!L)L=localTop();
   if(r!==RUN||!el.isConnected)return;
   const me=slug(DB().name||'');
-  el.innerHTML='<div class="lbl">'+(L.length?L.map((x,i)=>'<div class="r'+(slug(x.name)===me?' me':'')+'"><b>'+(i<3?[ico('ui',1),ico('ui',2),ico('ui',3)][i]:(i+1))+'</b><i style="font-style:normal">'+stIcon(stageOf(x.best))+'</i><span>'+esc(x.name)+'</span><em>'+x.best+' cm³</em></div>').join(''):'<div style="text-align:center;padding:10px">Aucun score pour l’instant.</div>')+(shared?'':'<div style="font-size:11px;text-align:center;opacity:.6;padding-top:6px">Classement local (serveur indisponible)</div>')+'</div>';
+  el.innerHTML='<div class="lbl">'+(L.length?L.map((x,i)=>'<div class="r'+(slug(x.name)===me?' me':'')+'" data-i="'+i+'" style="cursor:pointer"><b>'+(i<3?[ico('ui',1),ico('ui',2),ico('ui',3)][i]:(i+1))+'</b><i style="font-style:normal">'+stIcon(stageOf(x.best))+'</i><span>'+esc(x.name)+'</span><em>'+x.best+' cm³</em><u style="text-decoration:none;opacity:.5">›</u></div>').join(''):'<div style="text-align:center;padding:10px">Aucun score pour l’instant.</div>')+(shared?'':'<div style="font-size:11px;text-align:center;opacity:.6;padding-top:6px">Classement local (serveur indisponible)</div>')+'</div>';
+  $$('.r[data-i]',el).forEach(r=>r.onclick=()=>{sTick();playerCard(L[+r.dataset.i],+r.dataset.i+1,el.closest('.scr')||stage);});
 }
 function friends(s){
   const ov=document.createElement('div');ov.className='mini';
@@ -910,8 +927,8 @@ function after(i,sc,mi){
 function ramp(from,to,ms,fn,fin){const t0=performance.now(),r=RUN;(function f(){if(r!==RUN)return;const k=Math.min(1,(performance.now()-t0)/ms),e=1-Math.pow(1-k,3);fn(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else fin&&fin();})();}
 function finishGame(){
   const total=G.sc.reduce((a,b)=>a+b,0),perf=G.mist.every(m=>m===0),tk=Math.floor(total/10),bonus=perf?20:0,toks=tk+20+bonus;
-  const d=DB();d.games++;d.tokens+=toks;const ts=Date.now();d.hist.push({n:d.name||'Joueur',s:total,d:ts,c:G.sc.slice()});G.lbP=lbSubmit(d.name||'Joueur',total);if(d.hist.length>60)d.hist=d.hist.slice(-60);
-  CATS.forEach((c,i)=>{(d.cat[c.id]=d.cat[c.id]||[]).push(G.sc[i]);if(d.cat[c.id].length>40)d.cat[c.id].shift();});d.last=ts;DBS(d);
+  const d=DB();d.games++;d.tokens+=toks;const ts=Date.now();d.hist.push({n:d.name||'Joueur',s:total,d:ts,c:G.sc.slice()});if(d.hist.length>60)d.hist=d.hist.slice(-60);
+  CATS.forEach((c,i)=>{(d.cat[c.id]=d.cat[c.id]||[]).push(G.sc[i]);if(d.cat[c.id].length>40)d.cat[c.id].shift();});d.last=ts;DBS(d);G.lbP=lbSubmit(d.name||'Joueur',total,d);
   G.res={total,tk,bonus,toks,perf};return G.res;
 }
 const REF=[800,420,460,420];
